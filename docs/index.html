@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  index.html —— 网页的"骨架"
+  HTML 负责：决定页面上有什么内容、内容是什么结构。
+  可以理解成盖房子时的墙、房间划分；CSS 负责装修，JS 负责让房子里的东西会动。
+-->
+<html lang="zh-CN">
+<head>
+  <!-- charset 告诉浏览器用 UTF-8 解码，这样中文不会乱码 -->
+  <meta charset="UTF-8">
+  <!-- viewport 让网页在手机上也能正常显示，而不是缩小成桌面版 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 浏览器标签页上显示的标题 -->
+  <title>向雯静 · 个人主页</title>
+  <!-- 引入外部样式表，样式都写在 style.css 里 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 顶部导航区 ===== -->
+  <header class="site-header">
+    <div class="container">
+      <!-- 左边：我的名字 -->
+      <a class="logo" href="#top">Ireneble<span>’s space</span></a>
+      <!-- 右边：导航链接，点击会跳到页面对应的 section -->
+      <nav class="nav">
+        <a href="#about">关于我</a>
+        <a href="#skills">技能</a>
+        <a href="#journey">Geek 之旅</a>
+        <!-- 这个按钮的交互由 script.js 实现：切换深色/浅色主题 -->
+        <button id="themeBtn" class="theme-btn" type="button">🌙 夜间</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== 首屏介绍区 ===== -->
+  <section id="top" class="hero">
+    <div class="container">
+      <!-- 一个圆形头像，直接用 emoji 当头像，不用准备图片文件 -->
+      <div class="avatar">👩‍💻</div>
+      <h1>你好，我是 <span class="highlight">向雯静</span></h1>
+      <!-- class="typewriter" 的元素会有打字机效果，由 JS 实现 -->
+      <p class="subtitle">2026 秋季 Geek 组成员 · 意向方向：<span class="highlight">前端</span></p>
+      <p id="typewriter" class="typewriter"></p>
+      <!-- 两个按钮，点击平滑滚动到对应区域（JS 实现） -->
+      <div class="hero-buttons">
+        <button class="btn btn-primary" data-scroll="#about">了解我</button>
+        <button class="btn btn-outline" data-scroll="#journey">看我的历程</button>
+      </div>
+      <!-- 显示当前日期，由 JS 填入内容 -->
+      <p class="today">今天是 <span id="today"></span></p>
+    </div>
+  </section>
+
+  <!-- ===== 关于我 ===== -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">关于我 <span>About me</span></h2>
+      <div class="card">
+        <p>我对前端很感兴趣，喜欢能看得见、摸得着的东西——一个网页从无到有、从静态到能交互，这种即时反馈让我很有成就感。</p>
+        <p>我比较负责，交给我的任务一定会完成；愿意沉下心啃文档、查资料。缺点是实战经验还少，所以我一直在动手补基础。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 技能区 ===== -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">我正在学 <span>Skills</span></h2>
+      <!-- 每项技能是一个进度条，宽度由 style.css 里的宽度决定 -->
+      <div class="skill-list">
+        <div class="skill">
+          <div class="skill-info"><span>HTML</span><span>结构搭建</span></div>
+          <div class="bar"><div class="bar-fill" style="width: 85%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-info"><span>CSS</span><span>页面美化</span></div>
+          <div class="bar"><div class="bar-fill" style="width: 70%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-info"><span>JavaScript</span><span>交互逻辑</span></div>
+          <div class="bar"><div class="bar-fill" style="width: 45%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Geek 之旅时间线 ===== -->
+  <section id="journey" class="section">
+    <div class="container">
+      <h2 class="section-title">Geek 之旅 <span>Journey</span></h2>
+      <div class="timeline">
+        <!-- 每一个 .timeline-item 是时间线上的一个节点 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>阶段一 · GitHub 与 Markdown</h3>
+            <p>学会建仓库、写 Markdown 笔记，做出了自己的第一个规范文档。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>阶段二 · Git 进阶</h3>
+            <p>第一次用命令行完成 clone → add → commit → push，还提了人生第一个 PR。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>阶段三 · 前端三件套</h3>
+            <p>用 HTML / CSS / JS 做出这个网页——也就是你现在看到的这一页。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 向雯静 · 用 HTML / CSS / JS 手工制作</p>
+      <p><a href="https://github.com/Ireneble" target="_blank">GitHub: Ireneble</a></p>
+    </div>
+  </footer>
+
+  <!-- 引入脚本，放在 body 最后，保证 HTML 元素都加载完再执行 -->
+  <script src="script.js"></script>
+</body>
+</html>

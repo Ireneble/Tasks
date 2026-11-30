@@ -1,0 +1,326 @@
+/*
+  style.css —— 网页的"装修"
+  CSS 负责：颜色、字体、间距、布局、动画。
+  一条规则的结构： 选择器 { 属性: 值; }
+  选择器决定"给谁改样式"，大括号里决定"改成什么样"。
+*/
+
+/* CSS 变量：把常用颜色集中定义在这里，改一处全站生效。
+   script.js 切换主题时，就是切换 body 上的 class，
+   下面的 body.dark 会覆盖这些变量的值。 */
+:root {
+  --bg: #f7f9fc;          /* 页面背景色 */
+  --surface: #ffffff;     /* 卡片背景色 */
+  --text: #1f2933;        /* 正文文字色 */
+  --muted: #6b7785;       /* 次要文字色 */
+  --accent: #5b6ef5;      /* 主题色（蓝紫） */
+  --accent-soft: #eef0ff; /* 主题色浅背景 */
+  --border: #e3e8f0;      /* 边框色 */
+  --shadow: 0 8px 24px rgba(31, 41, 51, 0.08); /* 卡片阴影 */
+}
+
+/* 深色主题：仅当 body 带有 dark 这个 class 时生效 */
+body.dark {
+  --bg: #151927;
+  --surface: #1f2436;
+  --text: #e8ecf5;
+  --muted: #a0aac0;
+  --accent: #8b9bff;
+  --accent-soft: #2a3050;
+  --border: #333a52;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* 通用重置：让所有元素的宽高计算包含 padding，布局更好控制 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 平滑滚动：点击导航跳转时是滑动过去，而不是瞬间跳 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* body 使用上面定义的变量作为颜色 */
+body {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.7;
+  transition: background-color 0.3s, color 0.3s; /* 主题切换时的过渡动画 */
+}
+
+/* 容器：限制内容最大宽度并居中，页面两边留白 */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  position: sticky;   /* 滚动时固定在顶部 */
+  top: 0;
+  z-index: 100;       /* 层级高，盖在其他内容上面 */
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .container {
+  display: flex;         /* 弹性布局：logo 和导航左右排开 */
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.logo span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 22px; /* 导航各项之间的间距 */
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.nav a:hover {
+  color: var(--accent);
+}
+
+/* 主题切换按钮 */
+.theme-btn {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  cursor: pointer; /* 鼠标变成小手，提示可点击 */
+}
+.theme-btn:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 首屏 ---------- */
+.hero {
+  text-align: center;
+  padding: 80px 0 70px;
+}
+
+/* 圆形头像 */
+.avatar {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 24px;
+  border-radius: 50%; /* 变成圆形 */
+  background-color: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  border: 3px solid var(--accent);
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+.highlight {
+  color: var(--accent);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* 打字机效果的那行字 */
+.typewriter {
+  font-size: 1rem;
+  color: var(--accent);
+  min-height: 1.7em;             /* 预留一行高度，避免文字出现时页面跳动 */
+  margin-bottom: 28px;
+}
+/* 打字光标：一个闪烁的小竖线 */
+.typewriter::after {
+  content: "|";
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* 首屏的两个按钮 */
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 2px solid var(--accent);
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px); /* 悬停时轻微上浮 */
+}
+.btn-primary {
+  background-color: var(--accent);
+  color: #fff;
+}
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.today {
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- 通用区块 ---------- */
+.section {
+  padding: 70px 0;
+}
+.section-alt {
+  background-color: var(--surface); /* 交替区块用不同底色，视觉上有层次 */
+}
+.section-title {
+  font-size: 1.7rem;
+  margin-bottom: 28px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+.section-title span {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 8px;
+}
+
+/* 卡片 */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow);
+}
+.card p {
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 技能进度条 ---------- */
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.skill-info span:last-child {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.bar {
+  height: 12px;
+  background-color: var(--accent-soft);
+  border-radius: 10px;
+  overflow: hidden; /* 让里面的填充条不会超出圆角 */
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #9aa6ff); /* 渐变色 */
+  border-radius: 10px;
+}
+
+/* ---------- 时间线 ---------- */
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+/* 竖线 */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-color: var(--border);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 30px;
+}
+/* 圆点 */
+.timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 3px solid var(--bg);
+}
+.timeline-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.timeline-content p {
+  color: var(--muted);
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  text-align: center;
+  padding: 36px 0;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---------- 响应式：手机屏幕上的调整 ---------- */
+@media (max-width: 600px) {
+  .nav { gap: 12px; }
+  .nav a { font-size: 0.85rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero { padding: 50px 0; }
+}

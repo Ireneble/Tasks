@@ -39,6 +39,24 @@
 - [x] Git 进阶笔记（选做）
 - [x] git-idea 学习感想 PR
 
+## 阶段三 · Web 基础（HTML / CSS / JavaScript）
+
+- [HTML 学习笔记](./HTML学习笔记.md) —— HTML 概念、语义化标签、class 与 id
+- [CSS 学习笔记](./CSS学习笔记.md) —— 盒模型、Flexbox、CSS 变量、响应式
+- [JavaScript 学习笔记](./JavaScript学习笔记.md) —— DOM、事件、三个交互的实现
+- [页面编后感](./页面编后感.md) —— 项目构想、三者分工、最大难题与反思
+- [静态网页作品](./docs/index.html) —— 个人介绍主页，已用 GitHub Pages 部署
+  - 在线链接：<https://ireneble.github.io/Tasks/>
+
+完成情况：
+
+- [x] HTML 学习笔记
+- [x] CSS 学习笔记
+- [x] JavaScript 学习笔记
+- [x] 静态网页作品（docs/index.html）
+- [x] GitHub Pages 部署
+- [x] 页面编后感
+
 ## 参考案例
 
 > - <https://github.com/abhisheknaiidu/abhisheknaiidu>
