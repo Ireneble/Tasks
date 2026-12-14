@@ -34,7 +34,7 @@
 - [hello.md](./考核阶段2/hello.md) —— Git Bash 提交练习文档
 - [Git 进阶笔记](./考核阶段2/Git进阶笔记.md) —— 选做：版本回滚与冲突解决
 - [问题解决记录](./问题解决记录.md) —— 追加了 Git 学习中的问题
-- git-idea 学习感想 —— 已提交到考核仓库 `tech-assessment/stage1/git-idea/`（通过 PR #9）
+- git-idea 学习感想 —— 已提交到考核仓库 `tech-assessment/stage1/git-idea/`（通过 PR #26，按规范命名重新提交）
 
 完成情况：
 
@@ -61,6 +61,19 @@
 - [x] 静态网页作品（docs/index.html）
 - [x] GitHub Pages 部署
 - [x] 页面编后感
+
+## 阶段四 · 复刻 Geek 旧版招新网站
+
+- [复刻编后感](./复刻编后感.md) —— 复刻过程、三者分工、最大难题与反思
+- 作品源码（index.html / style.css / script.js + images）：独立仓库 `Ireneble/geek-recruit-clone`
+- 复刻网页作品 —— 部署于独立仓库 `Ireneble/geek-recruit-clone`，链接：<https://ireneble.github.io/geek-recruit-clone/>
+
+完成情况：
+
+- [x] 复刻招新网站（导航跳转、中央 logo 动画、左右交替卡片、复制邮箱、问答折叠）
+- [x] GitHub Pages 部署
+- [x] 复刻编后感
+- [x] 移动端适配（选做）
 
 ## 参考案例
 
